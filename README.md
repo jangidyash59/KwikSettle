@@ -226,7 +226,7 @@ Focuses on:
 
 ### Dashboard
 
-Live dashboard: https://web-rouge-mu-11.vercel.app (static site in `web/`, built from the CSV tables in `data/processed/final_results/`).
+Live dashboard: https://kwiksettle-three.vercel.app (static site in `web/`, built from the CSV tables in `data/processed/final_results/`).
 
 Dashboard data sources are in `data/processed/final_results/`.
 
