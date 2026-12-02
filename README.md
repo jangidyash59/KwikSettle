@@ -2,6 +2,8 @@
 
 > A real-world product analytics portfolio project investigating user activation, retention, acquisition quality, a KYC conversion incident, and an A/B experiment for a fictional fintech payments product.
 
+**Live dashboard:** https://kwiksettle-three.vercel.app  |  **Power BI report:** [`powerbi/KwikSettle_Product_Analytics.pbix`](powerbi/KwikSettle_Product_Analytics.pbix)
+
 ---
 
 ## Project Overview
@@ -22,7 +24,7 @@ The objective was not simply to build a dashboard. The project was designed to d
 6. Evaluate acquisition quality.
 7. Perform cohort and retention analysis.
 8. Analyze an A/B experiment using statistical testing in Python.
-9. Build a decision-oriented Tableau dashboard.
+9. Build a decision-oriented Power BI report and a live web dashboard.
 10. Translate analytical findings into product recommendations.
 
 ---
@@ -178,7 +180,7 @@ Product Decision
 
 ## Dashboard
 
-The Tableau report is structured as a four-page product analytics command center.
+The Power BI report is structured as a four-page product analytics command center.
 
 ### 1. Executive Overview
 
@@ -226,9 +228,11 @@ Focuses on:
 
 ### Dashboard
 
-Live dashboard: https://kwiksettle-three.vercel.app (static site in `web/`, built from the CSV tables in `data/processed/final_results/`).
+- **Live web dashboard:** https://kwiksettle-three.vercel.app (static site in `web/`, deployed on Vercel from this repository)
+- **Power BI report:** `powerbi/KwikSettle_Product_Analytics.pbix` (open in Power BI Desktop)
 
-Dashboard data sources are in `data/processed/final_results/`.
+Both are built from the CSV tables in `data/processed/final_results/`.
+
 
 ---
 
@@ -293,7 +297,7 @@ Statistical uncertainty and experiment integrity were included in the final deci
 | Data Generation | Python |
 | Data Analysis | Python, Pandas |
 | Statistical Testing | Python |
-| Visualization | Tableau |
+| Visualization | Power BI, static web dashboard (Vercel) |
 | Version Control | Git |
 | Repository | GitHub |
 
@@ -302,12 +306,19 @@ Statistical uncertainty and experiment integrity were included in the final deci
 ## Repository Structure
 
 ```text
-kwiksettle-product-analytics/
+kwiksettle/
 │
 ├── data/
 │   ├── raw/
 │   └── processed/
 │       └── final_results/
+│
+├── powerbi/
+│   └── KwikSettle_Product_Analytics.pbix
+│
+├── web/
+│   ├── index.html
+│   └── data/
 │
 ├── docs/
       ├── case-study.md
@@ -515,7 +526,7 @@ This project demonstrates practical experience with:
 - SQL analytics
 - Python analysis
 - MySQL data modeling
-- Tableau reporting
+- Power BI reporting
 - Product recommendations
 - Analytical limitations and responsible interpretation
 
@@ -528,14 +539,14 @@ This project demonstrates practical experience with:
 **Core analytics:** Complete  
 **Statistical experiment analysis:** Complete  
 **Dashboard data layer:** Complete  
-**Tableau dashboard:** Complete  
+**Power BI report and live web dashboard:** Complete  
 **Documentation:** Complete
 ## Author
 
 **Yash Jangid**
 
 B.Tech - Geoinformatics
-Product Analytics | Data Analytics | SQL | Python | Tableau
+Product Analytics | Data Analytics | SQL | Python | Power BI
 
 GitHub: jangidyash59
 ---
