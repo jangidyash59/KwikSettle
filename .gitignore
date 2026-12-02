@@ -86,3 +86,5 @@ credentials.txt
 
 data/temp/
 data/tmp/
+.vercel
+.env*
