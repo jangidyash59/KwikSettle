@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KwikSettle Product Analytics</title>
+<meta name="description" content="Funnel, retention, KYC incident and A/B test results for KwikSettle, a synthetic fintech payments product.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:wght@400&display=swap">
+<style>
+  :root {
+    --font-anthropic-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-anthropic-serif: "Source Serif 4", Georgia, serif;
+    --color-fg: #1d2326; --color-fg-muted: #5d676c; --color-bg: #fbfbfa; --color-panel: #ffffff;
+    --color-border-line: #dfe3e4; --color-ok: #1f7a4d; --color-warn: #a86b00; --color-bad: #b3312b;
+    --accent: #1f6f8b;
+    --cds-font-size-caption: 12px; --cds-font-size-body: 14px; --cds-font-size-heading: 18px; --cds-font-size-title: 30px;
+    --cds-font-weight-medium: 500;
+    --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 14px; --cds-gap-lg: 20px; --cds-gap-xl: 40px;
+    --cds-pad-lg: 18px; --cds-radius: 10px;
+    --cds-chart-grid: #e6e9ea; --cds-chart-status-critical: #c0392b;
+    --cds-text-secondary: #5d676c; --cds-surface-popover: #ffffff; --cds-border: #cfd5d7; --cds-shadow-popover: 0 4px 14px rgba(0,0,0,.12);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-fg: #e8ecee; --color-fg-muted: #9aa5aa; --color-bg: #14181a; --color-panel: #1b2124;
+      --color-border-line: #2c3438; --color-ok: #4cc38a; --color-warn: #e0a43a; --color-bad: #f0716b;
+      --accent: #5bb6d4;
+      --cds-chart-grid: #2a3235; --cds-chart-status-critical: #f0716b;
+      --cds-text-secondary: #9aa5aa; --cds-surface-popover: #1f2629; --cds-border: #3a4448; --cds-shadow-popover: 0 4px 14px rgba(0,0,0,.5);
+      color-scheme: dark;
+    }
+  }
+  html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); font-size: 14px; }
+  body { padding: 32px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px)); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div id="dash-root">
+<style>
+  .kw { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .kw h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-sm); text-wrap: balance; }
+  .kw h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); text-wrap: balance; }
+  .kw p { margin: 0; line-height: 1.5; }
+  .kw-lede { font-size: var(--cds-font-size-heading); max-width: 68ch; }
+  .kw-lede b { font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+  .kw-note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); max-width: 68ch; margin-top: var(--cds-gap-sm); }
+  .kw-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-body); max-width: 68ch; margin-bottom: var(--cds-gap-md); }
+  .kw-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--cds-gap-md); }
+  .kw-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-xs); min-width: 0; }
+  .kw-tile-label { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .kw-tile-val { font-family: var(--font-anthropic-serif); font-size: 2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .kw-tile-how { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .kw-bar { display: grid; grid-template-columns: 1fr auto; gap: 2px var(--cds-gap-md); padding: 6px 0; }
+  .kw-bar-label { font-size: var(--cds-font-size-body); }
+  .kw-bar-val { text-align: right; font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+  .kw-bar-val span { color: var(--color-fg-muted); font-weight: 400; margin-left: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); }
+  .kw-bar-track { grid-column: 1 / -1; height: 14px; background: color-mix(in srgb, var(--color-fg) 7%, transparent); border-radius: 3px; overflow: hidden; }
+  .kw-bar-fill { height: 100%; border-radius: 3px; }
+  .kw-chart { position: relative; min-height: 240px; }
+  .kw-chart svg { display: block; max-width: 100%; }
+  .kw-tick { fill: var(--cds-text-secondary); font-size: 11px; }
+  .kw-tip { position: absolute; pointer-events: none; padding: 6px 8px; font-size: var(--cds-font-size-caption); background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); color: var(--cds-text-secondary); border-radius: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .kw-scroll { overflow-x: auto; }
+  .kw-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: var(--cds-font-size-body); }
+  .kw-table th, .kw-table td { padding: 7px 10px; text-align: right; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .kw-table th:first-child, .kw-table td:first-child, .kw-table th.kw-l, .kw-table td.kw-l { text-align: left; }
+  .kw-table thead th { color: var(--color-fg-muted); font-weight: 400; font-size: var(--cds-font-size-caption); vertical-align: bottom; white-space: normal; }
+  .kw-table tr.kw-flag td, .kw-table tr.kw-flag th { color: var(--cds-chart-status-critical); font-weight: var(--cds-font-weight-medium); }
+  .kw-good { color: var(--color-ok); } .kw-bad { color: var(--color-bad); } .kw-flat { color: var(--color-fg-muted); }
+  .kw-foot { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+</style>
+
+<div class="kw">
+  <header>
+    <h1 id="title">KwikSettle product analytics</h1>
+    <p class="kw-lede" id="summary">Of <b data-draw="val" data-fmt="int" data-source="kpis" data-field="total_users" data-row="0">—</b> signups, <b data-draw="val" data-fmt="pct" data-source="kpis" data-field="successful_transactor_rate_pct" data-row="0">—</b> made a successful payment. Android app 5.4 completed KYC at <b data-draw="val" data-fmt="pct" data-source="kyc" data-field="completion_rate_pct" data-where="device_type=Android&amp;app_version=5.4">—</b>, against <b data-draw="val" data-fmt="pct" data-source="kyc" data-field="completion_rate_pct" data-where="device_type=Android&amp;app_version=5.3">—</b> on 5.3.</p>
+    <p class="kw-note" id="synthetic-note">All figures come from a synthetic dataset for a fictional payments product, generated and analysed with Python and SQL. Source code and tables are in the KwikSettle repository.</p>
+  </header>
+
+  <section id="kpis" aria-label="Headline numbers">
+    <div class="kw-tiles">
+      <div class="kw-tile"><span class="kw-tile-label">Signups</span><b class="kw-tile-val" data-draw="val" data-fmt="int" data-source="kpis" data-field="total_users" data-row="0">—</b><span class="kw-tile-how">Accounts created in the period</span></div>
+      <div class="kw-tile"><span class="kw-tile-label">Transaction success rate</span><b class="kw-tile-val" data-draw="val" data-fmt="pct" data-source="kpis" data-field="transaction_success_rate_pct" data-row="0">—</b><span class="kw-tile-how">Successful transactions out of all attempts</span></div>
+      <div class="kw-tile"><span class="kw-tile-label">Users who paid</span><b class="kw-tile-val" data-draw="val" data-fmt="pct" data-source="kpis" data-field="successful_transactor_rate_pct" data-row="0">—</b><span class="kw-tile-how">Signups with at least one successful transaction</span></div>
+      <div class="kw-tile"><span class="kw-tile-label">Successful volume</span><b class="kw-tile-val" data-draw="val" data-fmt="short" data-source="kpis" data-field="total_successful_transaction_value" data-row="0">—</b><span class="kw-tile-how">Total value of successful transactions</span></div>
+    </div>
+  </section>
+
+  <section id="funnel">
+    <h2>Onboarding funnel</h2>
+    <p class="kw-sub">Users reaching each step, with the share of the previous step who continued. The most users are lost between KYC Started and KYC Completed.</p>
+    <div id="funnel-chart" data-draw="funnel" data-source="funnel_calc">—</div>
+  </section>
+
+  <section id="northstar">
+    <h2>Weekly users with a successful transaction</h2>
+    <p class="kw-sub">The North Star metric. The first and last weeks of the data are probably partial, so the line dips at both ends.</p>
+    <div class="kw-chart" id="northstar-chart" data-draw="weekly" data-source="weekly">—</div>
+  </section>
+
+  <section id="kyc">
+    <h2>KYC completion by device and app version</h2>
+    <p class="kw-sub">Android 5.4 is the outlier. Its upload-error count is the only non-zero one, and every other segment completes KYC between 75% and 78%.</p>
+    <div class="kw-scroll">
+      <table class="kw-table" id="kyc-table" data-source="kyc" data-row-key="device_type,app_version">
+        <thead><tr>
+          <th data-field="device_type">Device</th><th data-field="app_version">App version</th><th data-field="kyc_attempts">Attempts</th><th data-field="completed">Completed</th><th data-field="completion_rate_pct">Completion rate, %</th><th data-field="document_upload_errors">Upload errors</th>
+        </tr></thead>
+        <tbody data-draw="kyc-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="channels">
+    <h2>Acquisition channel quality</h2>
+    <p class="kw-sub">The quality score weights activation 40%, 30-day retention 40% and KYC completion 20%. Referral leads on every measure; Paid Social is last on every measure.</p>
+    <div class="kw-scroll">
+      <table class="kw-table" id="channels-table" data-source="channels" data-row-key="acquisition_channel">
+        <thead><tr>
+          <th data-field="acquisition_channel">Channel</th><th data-field="acquired_users">Users</th><th data-field="kyc_completion_pct">KYC completion, %</th><th data-field="activation_rate_pct">Activation, %</th><th data-field="d30_retention_pct">D30 retention, %</th><th data-field="acquisition_quality_score">Quality score</th>
+        </tr></thead>
+        <tbody data-draw="channels-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="cohorts">
+    <h2>Monthly cohort retention</h2>
+    <p class="kw-sub">Share of each signup cohort still active in month 0 to 5 after signup, in percent. Later months are empty for cohorts that have not reached them yet.</p>
+    <div class="kw-scroll">
+      <table class="kw-table" id="cohort-table" data-source="cohorts" data-row-key="cohort_month">
+        <thead><tr>
+          <th data-field="cohort_month">Cohort</th><th data-field="cohort_size">Users</th><th data-field="M0">M0</th><th data-field="M1">M1</th><th data-field="M2">M2</th><th data-field="M3">M3</th><th data-field="M4">M4</th><th data-field="M5">M5</th>
+        </tr></thead>
+        <tbody data-draw="cohort-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="experiment">
+    <h2>Simplified KYC experiment</h2>
+    <p class="kw-sub">Treatment completed KYC <b data-draw="val" data-fmt="pp" data-source="exp_lift" data-field="lift_pp" data-where="metric=KYC completion">—</b> points more often than control, with a 95% interval from <b data-draw="val" data-fmt="pp" data-source="exp_lift" data-field="ci_low_pp" data-where="metric=KYC completion">—</b> to <b data-draw="val" data-fmt="pp" data-source="exp_lift" data-field="ci_high_pp" data-where="metric=KYC completion">—</b>. An interval that spans zero means the test cannot tell a real lift from noise.</p>
+    <div class="kw-scroll">
+      <table class="kw-table" id="exp-table" data-source="exp_lift" data-row-key="metric">
+        <thead><tr>
+          <th data-field="metric">Metric</th><th data-field="control">Control, %</th><th data-field="treatment">Treatment, %</th><th data-field="lift_pp">Lift, points</th><th data-field="ci_low_pp">Interval low</th><th data-field="ci_high_pp">Interval high</th><th>Reading</th>
+        </tr></thead>
+        <tbody data-draw="exp-body"></tbody>
+      </table>
+    </div>
+    <p class="kw-foot" style="margin-top: var(--cds-gap-sm)">Intervals use a normal approximation and treat each rate as a share of assigned users. For support contact, a lower number is better.</p>
+  </section>
+</div>
+
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+  // Minimal stand-in for the data layer the dashboard was authored against.
+  const FILES = { kpis: 'executive_kpis', funnel: 'onboarding_funnel', weekly: 'weekly_north_star', kyc: 'kyc_device_version', channels: 'acquisition_quality', cohorts: 'cohort_retention', experiment: 'experiment_scorecard' };
+  const _store = {}, _calcs = {}, _draws = [];
+  window.dash = {
+    colors: ['var(--accent)'],
+    data: (id) => (_store[id] ? { status: 'ok', data: _store[id] } : { status: 'loading', data: [] }),
+    calc: (id, o) => { _calcs[id] = o; },
+    draw: (name, fn) => { _draws.push([name, fn]); },
+  };
+  function _render() {
+    _draws.forEach(([name, fn]) => document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => fn(el)));
+  }
+  window.addEventListener('load', async () => {
+    try {
+      await Promise.all(Object.entries(FILES).map(async ([id, f]) => { _store[id] = await d3.csv('data/' + f + '.csv'); }));
+      Object.entries(_calcs).forEach(([id, o]) => { _store[id] = o.fn(...o.inputs.map((i) => _store[i])); });
+      _render();
+      let t; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(_render, 120); }).observe(document.getElementById('dash-root'));
+    } catch (e) {
+      document.getElementById('dash-root').insertAdjacentHTML('afterbegin', '<p>Could not load the data files.</p>');
+      console.error(e);
+    }
+  });
+</script>
+<script>
+  const fmtInt = d3.format(',');
+  const FMT = {
+    int: (v) => fmtInt(v),
+    pct: (v) => d3.format('.1f')(v) + '%',
+    pp: (v) => (v > 0 ? '+' : '') + d3.format('.2f')(v),
+    short: (v) => d3.format('.3s')(v).replace('G', 'B'),
+  };
+  const monthFmt = d3.utcFormat('%b %Y');
+  const parseDay = d3.utcParse('%Y-%m-%d');
+  const okRows = (id) => { const g = dash.data(id); return g.status === 'ok' ? g.data : null; };
+
+  dash.calc('funnel_calc', {
+    inputs: ['funnel'],
+    title: 'Funnel steps with continuation rates',
+    description: 'Each step as a share of signups and of the step before it.',
+    fn: (funnel) => {
+      const r = [...funnel].sort((a, b) => a.step_order - b.step_order);
+      return r.map((d, i) => ({
+        step: d.funnel_step,
+        users: +d.users,
+        pct_of_signups: +(100 * d.users / r[0].users).toFixed(1),
+        pct_of_prev: i ? +(100 * d.users / r[i - 1].users).toFixed(1) : 100,
+      }));
+    },
+  });
+
+  dash.calc('exp_lift', {
+    inputs: ['experiment'],
+    title: 'Experiment lift with 95% interval',
+    description: 'Treatment minus control for each rate, in percentage points, with a normal-approximation interval on the difference of two proportions.',
+    fn: (experiment) => {
+      const c = experiment.find((r) => r.variant === 'control');
+      const t = experiment.find((r) => r.variant === 'treatment');
+      const n1 = +c.assigned_users, n2 = +t.assigned_users;
+      return [['KYC completion', 'kyc_completion_rate_pct'], ['Activation', 'activation_rate_pct'], ['Support contact', 'support_contact_rate_pct']].map(([metric, f]) => {
+        const p1 = +c[f] / 100, p2 = +t[f] / 100, d = p2 - p1;
+        const se = Math.sqrt(p1 * (1 - p1) / n1 + p2 * (1 - p2) / n2);
+        return {
+          metric,
+          control: +c[f],
+          treatment: +t[f],
+          lift_pp: +(d * 100).toFixed(2),
+          ci_low_pp: +((d - 1.96 * se) * 100).toFixed(2),
+          ci_high_pp: +((d + 1.96 * se) * 100).toFixed(2),
+        };
+      });
+    },
+  });
+
+  dash.draw('val', (el) => {
+    const g = dash.data(el.dataset.source);
+    let v = null;
+    if (g.status === 'ok') {
+      let r;
+      if (el.dataset.where) {
+        const p = new URLSearchParams(el.dataset.where);
+        r = g.data.find((x) => [...p].every(([k, val]) => String(x[k]) === val));
+      } else {
+        r = g.data[+(el.dataset.row || 0)];
+      }
+      v = r ? r[el.dataset.field] : null;
+    }
+    el.textContent = v == null || v === '' ? '—' : FMT[el.dataset.fmt || 'int'](+v);
+  });
+
+  dash.draw('funnel', (el) => {
+    el.replaceChildren();
+    const rows = okRows('funnel_calc');
+    if (!rows) { el.textContent = '—'; return; }
+    const max = rows[0].users;
+    const r = d3.select(el).selectAll('div').data(rows).join('div').attr('class', 'kw-bar');
+    r.append('span').attr('class', 'kw-bar-label').text((d) => d.step);
+    const v = r.append('span').attr('class', 'kw-bar-val');
+    v.append('b').attr('data-source', 'funnel_calc').attr('data-field', 'users').attr('data-where', (d) => 'step=' + d.step).text((d) => fmtInt(d.users));
+    v.filter((d) => d.pct_of_prev < 100).append('span').append('b').attr('data-source', 'funnel_calc').attr('data-field', 'pct_of_prev').attr('data-where', (d) => 'step=' + d.step).text((d) => d.pct_of_prev + '%');
+    r.append('div').attr('class', 'kw-bar-track').append('div').attr('class', 'kw-bar-fill')
+      .style('width', (d) => (100 * d.users / max) + '%')
+      .style('background', dash.colors[0]);
+  });
+
+  dash.draw('weekly', (el) => {
+    el.replaceChildren();
+    const g = dash.data('weekly');
+    if (g.status !== 'ok' || !g.data.length) { el.textContent = '—'; return; }
+    const rows = g.data.map((d) => ({ t: parseDay(d.week_start), v: +d.weekly_successful_transacting_users }));
+    const w = Math.max(260, el.clientWidth), h = 240, m = { t: 12, r: 18, b: 28, l: 48 };
+    const x = d3.scaleUtc().domain(d3.extent(rows, (d) => d.t)).range([m.l, w - m.r]);
+    const y = d3.scaleLinear().domain([0, d3.max(rows, (d) => d.v)]).nice().range([h - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('viewBox', `0 0 ${w} ${h}`)
+      .attr('role', 'img').attr('aria-label', 'Line chart of weekly users with a successful transaction, rising to about 1,600 in spring and falling at the ends of the period');
+    svg.append('g').selectAll('line').data(y.ticks(4)).join('line')
+      .attr('x1', m.l).attr('x2', w - m.r).attr('y1', (d) => y(d)).attr('y2', (d) => y(d))
+      .style('stroke', 'var(--cds-chart-grid)').style('stroke-width', 1);
+    svg.append('g').selectAll('text').data(y.ticks(4)).join('text').attr('class', 'kw-tick')
+      .attr('x', m.l - 8).attr('y', (d) => y(d) + 4).attr('text-anchor', 'end').text((d) => fmtInt(d));
+    const xt = x.ticks(Math.max(2, Math.floor((w - m.l - m.r) / 90)));
+    svg.append('g').selectAll('text').data(xt).join('text').attr('class', 'kw-tick')
+      .attr('x', (d) => x(d)).attr('y', h - 8).attr('text-anchor', 'middle').text(d3.utcFormat('%b %y'));
+    svg.append('path').datum(rows).attr('d', d3.area().x((d) => x(d.t)).y0(y(0)).y1((d) => y(d.v)))
+      .style('fill', dash.colors[0]).style('opacity', 0.12);
+    svg.append('path').datum(rows).attr('d', d3.line().x((d) => x(d.t)).y((d) => y(d.v)))
+      .style('fill', 'none').style('stroke', dash.colors[0]).style('stroke-width', 2);
+    const last = rows[rows.length - 1];
+    svg.append('circle').attr('cx', x(last.t)).attr('cy', y(last.v)).attr('r', 4).style('fill', dash.colors[0]);
+    const hover = svg.append('circle').attr('r', 5).style('fill', dash.colors[0]).style('stroke', 'var(--color-bg)').style('stroke-width', 2).style('display', 'none');
+    const tip = d3.select(el).append('div').attr('class', 'kw-tip').style('display', 'none');
+    const bis = d3.bisector((d) => d.t).center;
+    svg.on('pointermove', (ev) => {
+      const px = d3.pointer(ev)[0];
+      const d = rows[bis(rows, x.invert(px))];
+      hover.style('display', null).attr('cx', x(d.t)).attr('cy', y(d.v));
+      tip.style('display', null).text(d3.utcFormat('Week of %b %-d, %Y')(d.t) + ': ' + fmtInt(d.v) + ' users');
+      const tw = tip.node().offsetWidth;
+      tip.style('left', Math.max(0, Math.min(w - tw, x(d.t) - tw / 2)) + 'px').style('top', Math.max(0, y(d.v) - 40) + 'px');
+    });
+    svg.on('pointerleave', () => { hover.style('display', 'none'); tip.style('display', 'none'); });
+  });
+
+  function barCell(sel, value, scaleMax, color) {
+    sel.style('background', (d) => {
+      const p = Math.max(0, Math.min(100, 100 * value(d) / scaleMax));
+      const c = color ? color(d) : dash.colors[0];
+      return `linear-gradient(to right, color-mix(in srgb, ${c} 28%, transparent) ${p}%, transparent ${p}%)`;
+    });
+  }
+
+  dash.draw('kyc-body', (tb) => {
+    tb.replaceChildren();
+    const rows = okRows('kyc');
+    if (!rows) return;
+    const tr = d3.select(tb).selectAll('tr').data(rows).join('tr')
+      .attr('data-key', (d) => encodeURIComponent(d.device_type) + ',' + encodeURIComponent(d.app_version))
+      .classed('kw-flag', (d) => +d.completion_rate_pct < 60);
+    tr.append('th').attr('scope', 'row').text((d) => d.device_type);
+    tr.append('td').attr('class', 'kw-l').text((d) => d.app_version);
+    tr.append('td').text((d) => fmtInt(d.kyc_attempts));
+    tr.append('td').text((d) => fmtInt(d.completed));
+    barCell(tr.append('td').text((d) => d.completion_rate_pct), (d) => +d.completion_rate_pct, 100, (d) => (+d.completion_rate_pct < 60 ? 'var(--cds-chart-status-critical)' : dash.colors[0]));
+    tr.append('td').text((d) => fmtInt(d.document_upload_errors));
+  });
+
+  dash.draw('channels-body', (tb) => {
+    tb.replaceChildren();
+    const rows = okRows('channels');
+    if (!rows) return;
+    const max = d3.max(rows, (d) => +d.acquisition_quality_score);
+    const tr = d3.select(tb).selectAll('tr').data(rows).join('tr').attr('data-key', (d) => encodeURIComponent(d.acquisition_channel));
+    tr.append('th').attr('scope', 'row').text((d) => d.acquisition_channel);
+    tr.append('td').text((d) => fmtInt(d.acquired_users));
+    tr.append('td').text((d) => d.kyc_completion_pct);
+    tr.append('td').text((d) => d.activation_rate_pct);
+    tr.append('td').text((d) => d.d30_retention_pct);
+    barCell(tr.append('td').text((d) => d.acquisition_quality_score), (d) => +d.acquisition_quality_score, max * 1.1);
+  });
+
+  dash.draw('cohort-body', (tb) => {
+    tb.replaceChildren();
+    const rows = okRows('cohorts');
+    if (!rows) return;
+    const tr = d3.select(tb).selectAll('tr').data(rows).join('tr').attr('data-key', (d) => encodeURIComponent(d.cohort_month));
+    tr.append('th').attr('scope', 'row').text((d) => monthFmt(parseDay(d.cohort_month)));
+    tr.append('td').text((d) => fmtInt(d.cohort_size));
+    ['M0', 'M1', 'M2', 'M3', 'M4', 'M5'].forEach((c) => {
+      tr.append('td').text((d) => (d[c] == null ? '' : d[c]))
+        .style('background-color', (d) => (d[c] === '' || d[c] == null ? null : `color-mix(in srgb, ${dash.colors[0]} ${Math.round(8 + 70 * (+d[c]) / 35)}%, transparent)`));
+    });
+  });
+
+  dash.draw('exp-body', (tb) => {
+    tb.replaceChildren();
+    const rows = okRows('exp_lift');
+    if (!rows) return;
+    const tr = d3.select(tb).selectAll('tr').data(rows).join('tr').attr('data-key', (d) => encodeURIComponent(d.metric));
+    const verdict = (d) => {
+      if (d.ci_low_pp <= 0 && d.ci_high_pp >= 0) return { text: 'Inconclusive', cls: 'kw-flat' };
+      const better = d.metric === 'Support contact' ? d.lift_pp < 0 : d.lift_pp > 0;
+      return better ? { text: 'Better', cls: 'kw-good' } : { text: 'Worse', cls: 'kw-bad' };
+    };
+    tr.append('th').attr('scope', 'row').text((d) => d.metric);
+    tr.append('td').text((d) => d.control);
+    tr.append('td').text((d) => d.treatment);
+    tr.append('td').text((d) => d.lift_pp);
+    tr.append('td').text((d) => d.ci_low_pp);
+    tr.append('td').text((d) => d.ci_high_pp);
+    tr.append('td').attr('class', (d) => 'kw-l ' + verdict(d).cls).text((d) => verdict(d).text);
+  });
+</script>
+</body>
+</html>
