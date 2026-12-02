@@ -224,7 +224,7 @@ Focuses on:
 
 
 
-### Tableau Public Dashboard
+### Dashboard
 
 Interactive dashboard: https://claude.ai/artifact/NPxWT1UcHvvLhN8MSsUbUD (built from the same CSV tables; also built as a Power BI report).
 
