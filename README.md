@@ -226,7 +226,7 @@ Focuses on:
 
 ### Dashboard
 
-Interactive dashboard: https://claude.ai/artifact/NPxWT1UcHvvLhN8MSsUbUD (built from the same CSV tables; also built as a Power BI report).
+Live dashboard: https://web-rouge-mu-11.vercel.app (static site in `web/`, built from the CSV tables in `data/processed/final_results/`).
 
 Dashboard data sources are in `data/processed/final_results/`.
 
@@ -339,7 +339,7 @@ kwiksettle-product-analytics/
 │   ├── 03_experiments/
 │   │   └── 001_kyc_ab_test.sql
 │   │
-│   └── 04_dashboard/
+│   └── 04_web/
 │       ├── 001_create_dashboard_views.sql
 │       └── 002_create_incident_impact_view.sql
 │
