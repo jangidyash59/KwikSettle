@@ -226,7 +226,7 @@ Focuses on:
 
 ### Tableau Public Dashboard
 
-_Link: add after publishing to Tableau Public._
+Interactive dashboard: https://claude.ai/artifact/NPxWT1UcHvvLhN8MSsUbUD (built from the same CSV tables; also built as a Power BI report).
 
 Dashboard data sources are in `data/processed/final_results/`.
 
