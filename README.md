@@ -243,19 +243,12 @@ Focuses on:
 - Statistical significance
 - Experiment decision
 
----
-
-
-
-### Dashboard
+### Where to view it
 
 - **Live web dashboard:** https://kwiksettle-three.vercel.app (static site in `web/`, deployed on Vercel from this repository)
 - **Power BI report:** `powerbi/KwikSettle_Product_Analytics.pbix` (open in Power BI Desktop)
 
 Both are built from the CSV tables in `data/processed/final_results/`.
-
-
----
 
 ---
 
@@ -550,8 +543,6 @@ This project demonstrates practical experience with:
 - Product recommendations
 - Analytical limitations and responsible interpretation
 
-
-
 ---
 
 ## Project Status
@@ -561,13 +552,14 @@ This project demonstrates practical experience with:
 **Dashboard data layer:** Complete  
 **Power BI report and live web dashboard:** Complete  
 **Documentation:** Complete
+
+---
+
 ## Author
 
 **Yash Jangid**
 
-B.Tech - Geoinformatics
-Product Analytics | Data Analytics | SQL | Python | Power BI
-
-GitHub: jangidyash59
----
+B.Tech - Geoinformatics  
+Product Analytics | Data Analytics | SQL | Python | Power BI  
+GitHub: [jangidyash59](https://github.com/jangidyash59)
 
