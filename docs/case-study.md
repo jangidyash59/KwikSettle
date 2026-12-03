@@ -4,7 +4,7 @@
 
 **Author:** Yash Jangid  
 **Role:** Product Analyst  
-**Tools:** MySQL · SQL · Python · Pandas · Statistical Testing · Tableau
+**Tools:** MySQL · SQL · Python · Pandas · Statistical Testing · Power BI
 
 ---
 
@@ -620,7 +620,7 @@ The sample-ratio-mismatch warning also creates an experiment-integrity concern.
 
 # 15. Dashboard Design
 
-The Tableau report is organized around product decisions rather than isolated charts.
+The Power BI report is organized around product decisions rather than isolated charts.
 
 ## Page 1 — Executive Overview
 

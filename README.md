@@ -321,13 +321,13 @@ kwiksettle/
 │   └── data/
 │
 ├── docs/
-      ├── case-study.md
-      ├── data-dictionary.md
-      ├── methodology.md
-      ├── metric_dictionary.md
-      └── project_charter.md 
+│   ├── case-study.md
+│   ├── data-dictionary.md
+│   ├── methodology.md
+│   ├── metric_dictionary.md
+│   ├── powerbi-guide.md
+│   └── project_charter.md
 │
-
 ├── python/
 │   ├── data_generation/
 │   │   ├── generate_kwiksettle_data.py
@@ -350,14 +350,13 @@ kwiksettle/
 │   ├── 03_experiments/
 │   │   └── 001_kyc_ab_test.sql
 │   │
-│   └── 04_web/
+│   └── 04_dashboard/
 │       ├── 001_create_dashboard_views.sql
 │       └── 002_create_incident_impact_view.sql
 │
-├
-│
 ├── README.md
 ├── requirements.txt
+├── vercel.json
 └── .gitignore
 ```
 

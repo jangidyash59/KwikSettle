@@ -185,7 +185,7 @@ treatment
 
 # Analytical Views
 
-The project uses reusable MySQL views as a semantic layer between the raw relational tables and Tableau.
+The project uses reusable MySQL views as a semantic layer between the raw relational tables and the Power BI report.
 
 ---
 
