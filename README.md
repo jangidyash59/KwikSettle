@@ -90,6 +90,16 @@ Users were segmented according to the number of successful transactions complete
 
 The analysis evaluates whether users who establish repeated product usage early in their lifecycle demonstrate stronger D30 retention.
 
+| Successful transactions in first 7 days | Users | D30 retention |
+|---|---:|---:|
+| 0 | 35,811 | 0.79% |
+| 1 | 7,041 | 4.30% |
+| 2 | 3,433 | 7.46% |
+| 3–4 | 2,843 | 10.52% |
+| 5+ | 872 | 19.27% |
+
+D30 retention rises steadily with early usage: users with 5+ successful transactions in their first week retained at roughly 24× the rate of users with none.
+
 This provides a behavioral framework for activation:
 
 > Activation should represent meaningful early product value, not merely account creation.
@@ -116,6 +126,17 @@ A weighted quality index was also created:
 - 20% KYC Completion
 
 The score is a prioritization framework rather than a universal metric.
+
+| Rank | Channel | Users | KYC completion | Activation | D30 retention | Quality score |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | Referral | 8,585 | 63.94% | 42.57% | 3.23% | 31.11 |
+| 2 | Paid Search | 8,931 | 60.74% | 38.01% | 2.89% | 28.51 |
+| 3 | Influencer | 3,969 | 60.52% | 38.04% | 2.57% | 28.35 |
+| 4 | Partnership | 4,515 | 60.49% | 37.59% | 2.41% | 28.10 |
+| 5 | Organic | 13,924 | 60.02% | 37.46% | 2.55% | 28.01 |
+| 6 | Paid Social | 10,076 | 55.70% | 31.39% | 2.06% | 24.52 |
+
+Referral ranked first on every component metric. Paid Social was the second-largest channel by volume but ranked last on every component metric.
 
 **Product implication:** marketing investment should consider downstream user quality instead of optimizing only for top-of-funnel acquisition volume.
 
